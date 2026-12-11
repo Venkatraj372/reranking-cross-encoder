@@ -50,10 +50,11 @@ def depth_chart(results):
     ax1.set_xticklabels(["10", "20", "50", "100"])
     ax1.set_xlabel("candidates re-ranked per question (log scale)")
     ax1.set_ylabel("recall@1 (correct answer ranked first)")
-    lat = next(iter(results["latency"][k] for k in results["latency"] if k != "bi_encoder_ms_per_query"))
-    ax1.set_title(f"How deep to re-rank? (~{lat['ms_per_pair']:.2f} ms per pair → "
+    lat = results["latency"].get(results.get("best_reranker"), None) or next(
+        iter(results["latency"][k] for k in results["latency"] if k != "bi_encoder_ms_per_query"))
+    ax1.set_title(f"How deep to re-rank? (best re-ranker: ~{lat['ms_per_pair']:.1f} ms per pair → "
                   f"{lat['ms_per_query_depth_10']:.0f}–{lat['ms_per_query_depth_100']:.0f} ms per question)", fontsize=10)
-    ax1.legend(frameon=False, fontsize=8)
+    ax1.legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(0.0, 0.62))
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.grid(axis="y", alpha=0.25)
     fig.tight_layout()

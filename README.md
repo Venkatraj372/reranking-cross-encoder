@@ -32,8 +32,54 @@ Each training example: **1 question + its correct answer + 7 wrong answers that 
 
 ## Results
 
-<!-- RESULTS: filled in after running finetune_reranker.py + benchmark_rerank.py -->
-_Run the steps below to fill in this section._
+2,000 test questions, all 27,413 answers searched, RTX 3050 laptop GPU.
+
+![Methods](plots/methods.png)
+
+| Pipeline | Recall@1 | Recall@5 | Recall@10 | MRR@10 | Extra time per question |
+|---|---|---|---|---|---|
+| BM25 only | 23.0% | 42.0% | 49.9% | 0.311 | — |
+| Fine-tuned bi-encoder only (Day 14) | 37.9% | 64.2% | 73.8% | 0.492 | — (0.85 ms total) |
+| + pretrained MS MARCO cross-encoder (top 50) | 38.3% | 62.2% ⬇ | 71.9% ⬇ | 0.487 ⬇ | +61 ms |
+| + cross-encoder fine-tuned, random negatives (top 50) | 41.0% | 66.0% | 74.4% | 0.516 | +77 ms |
+| + cross-encoder fine-tuned, **hard negatives** (top 50) | 43.6% | 67.0% | 75.0% | 0.537 | +75 ms |
+| **+ cross-encoder fine-tuned, hard negatives (top 20)** | **44.3%** | **67.5%** | **75.5%** | **0.543** | **+30 ms** |
+| BM25 top 50 + fine-tuned cross-encoder | 40.3% | 58.7% | 62.9% | 0.480 | +75 ms |
+
+### How deep to re-rank?
+
+![Depth vs accuracy](plots/depth_vs_accuracy.png)
+
+| Candidates re-ranked | 10 | 20 | 50 | 100 |
+|---|---|---|---|---|
+| Recall@1, hard-negative re-ranker | 44.1% | **44.3%** | 43.6% | 43.2% |
+| Recall@1, pretrained MS MARCO | 39.4% | 38.7% | 38.3% | 37.9% |
+| Time per question (fine-tuned) | 15 ms | 30 ms | 75 ms | 150 ms |
+
+### What I learned
+
+1. **An off-the-shelf re-ranker can make things worse.** The pretrained MS MARCO cross-encoder (trained on Bing web searches) barely moved recall@1 (37.9% → 38.3%) and *lowered* recall@5 (64.2% → 62.2%). Re-ranking deeper made it worse still. It was competing against a bi-encoder that had already been fine-tuned on insurance; a general model can't out-rank a specialised one.
+2. **Fine-tuned on insurance, it works:** recall@1 rose from 37.9% to **44.3%**, so the right answer comes first for 15% more questions, for 30 ms extra per question.
+3. **Hard negatives beat random negatives:** 43.6% vs 41.0% recall@1 with the same data, steps and model. Wrong answers that *almost* fooled the retriever teach the fine distinctions; random wrong answers are too easy.
+4. **Deeper isn't better.** Re-ranking 20 candidates beat re-ranking 100 (44.3% vs 43.2%) and is 5x faster. Every extra candidate is another chance for a near-duplicate answer to out-score the labelled correct one.
+5. **A great re-ranker can't fully rescue a weak first stage.** BM25 + re-ranker reached 40.3% recall@1 (up from 23%) but only 58.7% recall@5, below the bi-encoder alone (64.2%). If stage 1 never retrieves the right answer (BM25 misses 26% of them even in its top 100), stage 2 can't find it.
+
+### Examples ([`examples.md`](examples.md))
+
+| Question | Correct answer's rank: bi-encoder → re-ranked |
+|---|---|
+| What Basics Do I Need To Know About Disability Insurance? | **35 → 1** |
+| What Is The Right Age To Buy Long Term Care Insurance? | **13 → 1** |
+| Why Is Universal Life Insurance Bad? | 5 → 1 |
+| Is Durable Medical Equipment Covered By Medicare? | 5 → 1 |
+
+For the Medicare question, the bi-encoder's #1 talked *about* durable medical equipment. The re-ranker's #1 answers the actual question directly: "Yes, durable medical equipment is covered by Medicare Part B…"
+
+**My own question** (`rerank_demo.py`): *"my car was hit while parked, will my rates go up?"* The bi-encoder's #1 was already right and stayed #1. The re-ranker pulled up a relevant answer from #12 ("It may not rise at all… you may lose a claims-free discount") but also one less relevant from #19 (suspending auto coverage). Re-ranking improves the averages; it doesn't make every individual result better.
+
+### Limitations
+- InsuranceQA has many near-duplicate answers but usually labels only one as correct, so some "wrong" top results are actually fine. All methods are penalised the same way.
+- Latency was measured in batches on a laptop GPU. On CPU the cross-encoder is roughly 10–30x slower, which makes the choice of depth matter even more.
 
 ## Run it
 
