@@ -1,0 +1,217 @@
+{
+  "data": {
+    "answers": 27413,
+    "test_questions": 2000
+  },
+  "stage1": {
+    "fine-tuned MiniLM (bi-encoder)": {
+      "recall@1": 0.3785,
+      "recall@5": 0.6415,
+      "recall@10": 0.7375,
+      "recall@100": 0.942,
+      "mrr@10": 0.4922,
+      "ndcg@10": 0.4885
+    },
+    "BM25": {
+      "recall@1": 0.23,
+      "recall@5": 0.4195,
+      "recall@10": 0.499,
+      "recall@100": 0.7395,
+      "mrr@10": 0.3105,
+      "ndcg@10": 0.3075
+    }
+  },
+  "reranked": {
+    "fine-tuned MiniLM top 50 -> pretrained MS MARCO cross-encoder": {
+      "recall@1": 0.383,
+      "recall@5": 0.622,
+      "recall@10": 0.7185,
+      "recall@100": 0.942,
+      "mrr@10": 0.4865,
+      "ndcg@10": 0.4789
+    },
+    "fine-tuned MiniLM top 50 -> cross-encoder fine-tuned (hard negatives)": {
+      "recall@1": 0.436,
+      "recall@5": 0.6695,
+      "recall@10": 0.75,
+      "recall@100": 0.942,
+      "mrr@10": 0.5368,
+      "ndcg@10": 0.5196
+    },
+    "fine-tuned MiniLM top 50 -> cross-encoder fine-tuned (random negatives)": {
+      "recall@1": 0.41,
+      "recall@5": 0.66,
+      "recall@10": 0.744,
+      "recall@100": 0.942,
+      "mrr@10": 0.5163,
+      "ndcg@10": 0.5069
+    },
+    "BM25 top 50 -> cross-encoder fine-tuned (hard negatives)": {
+      "recall@1": 0.4025,
+      "recall@5": 0.5865,
+      "recall@10": 0.6285,
+      "recall@100": 0.7395,
+      "mrr@10": 0.4799,
+      "ndcg@10": 0.4459
+    }
+  },
+  "depth_sweep": {
+    "pretrained MS MARCO cross-encoder": {
+      "10": {
+        "recall@1": 0.394,
+        "recall@5": 0.65,
+        "recall@10": 0.7375,
+        "recall@100": 0.942,
+        "mrr@10": 0.5027,
+        "ndcg@10": 0.4977
+      },
+      "20": {
+        "recall@1": 0.3865,
+        "recall@5": 0.635,
+        "recall@10": 0.732,
+        "recall@100": 0.942,
+        "mrr@10": 0.4934,
+        "ndcg@10": 0.487
+      },
+      "50": {
+        "recall@1": 0.383,
+        "recall@5": 0.622,
+        "recall@10": 0.7185,
+        "recall@100": 0.942,
+        "mrr@10": 0.4865,
+        "ndcg@10": 0.4789
+      },
+      "100": {
+        "recall@1": 0.3785,
+        "recall@5": 0.612,
+        "recall@10": 0.7095,
+        "recall@100": 0.942,
+        "mrr@10": 0.4802,
+        "ndcg@10": 0.4718
+      }
+    },
+    "cross-encoder fine-tuned (hard negatives)": {
+      "10": {
+        "recall@1": 0.441,
+        "recall@5": 0.667,
+        "recall@10": 0.7375,
+        "recall@100": 0.942,
+        "mrr@10": 0.539,
+        "ndcg@10": 0.5181
+      },
+      "20": {
+        "recall@1": 0.443,
+        "recall@5": 0.675,
+        "recall@10": 0.7545,
+        "recall@100": 0.942,
+        "mrr@10": 0.5433,
+        "ndcg@10": 0.5248
+      },
+      "50": {
+        "recall@1": 0.436,
+        "recall@5": 0.6695,
+        "recall@10": 0.75,
+        "recall@100": 0.942,
+        "mrr@10": 0.5368,
+        "ndcg@10": 0.5196
+      },
+      "100": {
+        "recall@1": 0.432,
+        "recall@5": 0.663,
+        "recall@10": 0.7425,
+        "recall@100": 0.942,
+        "mrr@10": 0.5326,
+        "ndcg@10": 0.5146
+      }
+    },
+    "cross-encoder fine-tuned (random negatives)": {
+      "10": {
+        "recall@1": 0.412,
+        "recall@5": 0.663,
+        "recall@10": 0.7375,
+        "recall@100": 0.942,
+        "mrr@10": 0.518,
+        "ndcg@10": 0.5068
+      },
+      "20": {
+        "recall@1": 0.4105,
+        "recall@5": 0.6685,
+        "recall@10": 0.748,
+        "recall@100": 0.942,
+        "mrr@10": 0.5185,
+        "ndcg@10": 0.5081
+      },
+      "50": {
+        "recall@1": 0.41,
+        "recall@5": 0.66,
+        "recall@10": 0.744,
+        "recall@100": 0.942,
+        "mrr@10": 0.5163,
+        "ndcg@10": 0.5069
+      },
+      "100": {
+        "recall@1": 0.409,
+        "recall@5": 0.656,
+        "recall@10": 0.7425,
+        "recall@100": 0.942,
+        "mrr@10": 0.5145,
+        "ndcg@10": 0.5051
+      }
+    }
+  },
+  "latency": {
+    "bi_encoder_ms_per_query": 0.85,
+    "pretrained MS MARCO cross-encoder": {
+      "ms_per_pair": 1.221,
+      "ms_per_query_depth_10": 12.2,
+      "ms_per_query_depth_20": 24.4,
+      "ms_per_query_depth_50": 61.1,
+      "ms_per_query_depth_100": 122.1
+    },
+    "cross-encoder fine-tuned (hard negatives)": {
+      "ms_per_pair": 1.497,
+      "ms_per_query_depth_10": 15.0,
+      "ms_per_query_depth_20": 29.9,
+      "ms_per_query_depth_50": 74.9,
+      "ms_per_query_depth_100": 149.7
+    },
+    "cross-encoder fine-tuned (random negatives)": {
+      "ms_per_pair": 1.532,
+      "ms_per_query_depth_10": 15.3,
+      "ms_per_query_depth_20": 30.6,
+      "ms_per_query_depth_50": 76.6,
+      "ms_per_query_depth_100": 153.2
+    }
+  },
+  "best_reranker": "cross-encoder fine-tuned (hard negatives)",
+  "examples": [
+    {
+      "question": "What Basics Do I Need To Know About Disability Insurance ?",
+      "stage1_rank": 35,
+      "reranked_rank": 1,
+      "stage1_top1": "The basics to qualify for disability insurance are to have good health, free from illness or injury and to be gainfully employed and working at least 30 hours per week. There are a few details certainly like income level, years of employment and life style questions, but basicall",
+      "correct_answer": "The # 1 thing you need to know about disability insurance is that it is paycheck protection in times of prolonged sickness and injury. You need to select an elimination period. Most Americans have 90 days in cash reserves, so a 90 day elimination period is a consideration. When c"
+    },
+    {
+      "question": "Why Is Universal Life Insurance Bad ?",
+      "stage1_rank": 5,
+      "reranked_rank": 1,
+      "stage1_top1": "Universal life insurance isn't ` bad ' but it is sometimes not used properly. Unlike traditional whole life and simple term policies which have a set payment and benefit amount, universal life offers much more flexibility. With this flexibility comes responsibility. Certain polic",
+      "correct_answer": "Why is universal life insurance bad? Hmmm. It all depends. Do you want the lowest possible rate for temporary coverage? Maybe 10 or 15 or 20 or 30 years? Buy some term insurance. Universal life will be more expensive. But of course, the renewal premium could be sky high. Do you w"
+    },
+    {
+      "question": "What Is The Right Age To Buy Long Term Care Insurance ?",
+      "stage1_rank": 13,
+      "reranked_rank": 1,
+      "stage1_top1": "Most advisers introduce their prospects and clients to long term care at age 50. But in reality, most people purchase long term care in their early 60s. But you may want to consider buying it earlier when your healthy and young, especially if your family has a predisposition to d",
+      "correct_answer": "There is no \" right age \" to buy long-term care insurance. That is factual. However, there are specific times when it may make a financially sound decision to consider purchasing a policy. For example, in your younger ages, the rates, as you may expect, is lower. Depending on you"
+    },
+    {
+      "question": "Is Durable Medical Equipment Covered By Medicare ?",
+      "stage1_rank": 5,
+      "reranked_rank": 1,
+      "stage1_top1": "Medicare does cover Durable Medical Equipment, however, exercise equipment would most likely not be covered. DME is most often things like wheelchairs, hospital beds, oxygen equipment, nebulizers and the like. In most cases, Medicare will pay 80% and you would be responsible for ",
+      "correct_answer": "Yes, durable medical equipment (DME) is covered by Medicare Part B. The durable medical equipment must be medically necessary, prescribed by your doctor, and used in your home in order to be covered by Medicare. It also must be durable, not useful to someone who isn't sick, and i"
+    }
+  ]
+}
